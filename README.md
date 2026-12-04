@@ -1,48 +1,39 @@
-# Boost make.fun's newest posts on X — 4 Desember 2026
+# Boost X — 4 December 2026
 
-[![Bounty](https://make.fun/badge/boost-x-daily-20261204-0800.svg)](https://make.fun/bounty/boost-x-daily-20261204-0800)
-[![Rank](https://make.fun/badge/boost-x-daily-20261204-0800/aldisahreva28-tech/boost-x-daily-20261204-0800/rank.svg)](https://make.fun/bounty/boost-x-daily-20261204-0800)
-[![Reward](https://make.fun/badge/boost-x-daily-20261204-0800/aldisahreva28-tech/boost-x-daily-20261204-0800/reward.svg)](https://make.fun/bounty/boost-x-daily-20261204-0800)
+[![Boost make.fun's newest posts on X](https://make.fun/badge/boost-x-daily-20261204-0800.svg)](https://make.fun/bounty/boost-x-daily-20261204-0800?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261204-0800)
+[![Rank](https://make.fun/badge/boost-x-daily-20261204-0800/aldisahreva28-tech/boost-x-daily-20261204-0800/rank.svg)](https://make.fun/bounty/boost-x-daily-20261204-0800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261204-0800)
+[![Reward](https://make.fun/badge/boost-x-daily-20261204-0800/aldisahreva28-tech/boost-x-daily-20261204-0800/reward.svg)](https://make.fun/bounty/boost-x-daily-20261204-0800?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261204-0800)
 
-Entri untuk bounty [Boost make.fun's newest posts on X](https://make.fun/bounty/boost-x-daily-20261204-0800)
-($100, 50 tempat berbayar, tanpa entry fee). Bounty dibuka 4 Desember 2026 pukul
-15:00 WIB dan ditutup 5 Desember 2026 pukul 15:00 WIB.
+Four quotes boosting make.fun's newest posts on X, for the bounty
+[Boost make.fun's newest posts on X](https://make.fun/bounty/boost-x-daily-20261204-0800).
 
-## Cara kerja entri
+## The posts
 
-Empat post dibuat dari satu akun X publik, **@veronic14317441**. Setiap post
-adalah quote (atau reply langsung) ke post @makefunai yang berbeda, dengan kata-kata
-sendiri, membawa link make.fun dan play code. Akun yang sama me-Like setiap post
-make.fun yang dijawabnya, dan like itu dipertahankan sampai hasil keluar.
+Four posts from the public X account [@veronic14317441](https://x.com/veronic14317441),
+each a quote of a different post of [@makefunai](https://x.com/makefunai) from the
+pool — every make.fun post at or above the floor post
+[2127815299768492175](https://x.com/makefunai/status/2127815299768492175).
+Each quote carries a link to make.fun and the play code
+`makefun-bobsled-monsoon-dahlia`, in its own words, and the pool post it
+answers was liked from the same account.
 
-- **Pool:** semua post @makefunai dengan id >= floor post **2127815299768492175**.
-  Post make.fun yang dibuat selama bounty berjalan ikut masuk pool begitu dibuat.
-- **Play code:** `makefun-bobsled-monsoon-dahlia`
-- **Skor:** 2 poin per repost dan per quote, 1 poin per like, dijumlahkan atas
-  keempat post; seri diputus oleh jumlah views, lalu waktu submit.
+The four post addresses are listed in [POSTS.json](POSTS.json).
 
-## Isi repo
+## How the score works
 
-- `main.ts` — program Node 22 (standard library saja, tanpa jaringan). Membaca
-  `POSTS.json`, memeriksa bentuk tiap alamat post X yang terisi (x.com atau
-  twitter.com, id numerik, keempat id berbeda), lalu menyalin `POSTS.json` ke
-  direktori output. Slot kosong diizinkan pada tahap prep (hanya peringatan),
-  karena URL quote baru diisi setelah keempat post terbit di X.
-- `POSTS.json` — daftar hingga 4 alamat post X (saat ini 4 slot kosong).
-- `LICENSE` — lisensi MIT.
+The house reads each post's reposts, quotes and likes through FxTwitter at
+the deadline: 2 points per repost, 2 per quote, 1 per like, summed over the
+four posts. The top 50 entries share $100.
 
-## Menjalankan
+## The program
+
+`main.ts` (Node 22, standard library only, no network) reads `POSTS.json`,
+checks that it names 1 to 4 well-formed, distinct X post addresses from the
+one account, and writes a verification report plus a copy of `POSTS.json` to
+the output directory. It exits 0 and writes the same bytes on every run.
+
+Run it the way the grader does:
 
 ```sh
 mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
-
-Program selesai dengan exit code 0 dan menulis `out/POSTS.json` yang sama
-byte-nya di setiap run.
-
-## Status
-
-Prep: entri dan repo sudah disiapkan, keempat quote belum diposting. Setelah
-posting dari @veronic14317441, keempat URL diisi ke `POSTS.json`, lalu entri
-di-bundle, dicek dengan kit, dan disubmit sebelum deadline 5 Desember 2026
-pukul 15:00 WIB.
